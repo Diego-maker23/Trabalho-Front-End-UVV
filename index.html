@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador Global</title>
+    <!-- Carrega Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3b82f6; /* Blue 500 */
+            --secondary-color: #10b981; /* Emerald 500 */
+            --text-color: #1f2937; /* Gray 800 */
+            --bg-color: #f9fafb; /* Gray 50 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .nav-link.active {
+            font-weight: 700;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        .content-section {
+            display: none; /* Esconde todas as seções por padrão */
+        }
+        main {
+            flex: 1; /* Garante que o main ocupe o espaço restante */
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body onload="renderPage('Home')">
+
+    <!-- HEADER: Cabeçalho Fixo -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-gray-800">
+                <span class="text-indigo-600">Explorador Global</span> Blog
+            </h1>
+            <button id="menu-button" class="md:hidden text-gray-800 focus:outline-none p-2 rounded-lg hover:bg-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <!-- NAV: Elementos de Navegação -->
+        <nav id="main-nav" class="bg-gray-800 md:block hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-start space-y-2 md:space-y-0 md:space-x-8 py-3">
+                    <a href="#" onclick="renderPage('Home')" id="nav-Home" class="nav-link text-white hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Home</a>
+                    <a href="#" onclick="renderPage('Destinos Clássicos')" id="nav-Destinos Clássicos" class="nav-link text-white hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Destinos Clássicos</a>
+                    <a href="#" onclick="renderPage('Roteiros Alternativos')" id="nav-Roteiros Alternativos" class="nav-link text-white hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Roteiros Alternativos</a>
+                    <a href="#" onclick="renderPage('Dicas de Viagem')" id="nav-Dicas de Viagem" class="nav-link text-white hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Dicas de Viagem</a>
+                    <a href="#" onclick="renderPage('Contatos')" id="nav-Contatos" class="nav-link text-white hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Contatos</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN: Conteúdo Principal (Onde as "páginas" serão renderizadas) -->
+    <main class="max-w-7xl mx-auto">
+        
+        <!-- Seção 1: Home -->
+        <section id="Home" class="content-section pt-8">
+            <h2 class="text-4xl font-extrabold mb-6 text-gray-900 border-b-2 border-indigo-500 pb-2">Bem-vindo(a) ao Explorador Global</h2>
+
+            <!-- Resumo Explicativo -->
+            <p class="text-lg text-gray-600 mb-10 leading-relaxed bg-white p-6 rounded-xl shadow-md">
+                O <strong>Explorador Global</strong> é o seu guia definitivo para explorar o planeta. Nossa missão é inspirar e equipar você com as melhores informações, desde roteiros tradicionais e luxuosos até experiências imersivas fora do comum. Acreditamos que viajar transforma, e cada artigo é um passo em direção à sua próxima grande aventura. Mergulhe nos nossos conteúdos de destaque abaixo!
+            </p>
+
+            <h3 class="text-3xl font-bold mb-6 text-gray-800">Conteúdos em Destaque</h3>
+
+            <!-- Grid de Destaques (3 Conteúdos) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Destaque 1: Destinos Clássicos -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <a href="#" onclick="renderPage('Destinos Clássicos')" class="block">
+                        <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Paris" alt="Torre Eiffel em Paris" class="w-full h-48 object-cover">
+                    </a>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2 text-indigo-600">Destinos Clássicos</h4>
+                        <p class="text-gray-600 text-sm mb-4">Descubra a atemporalidade das grandes capitais e maravilhas do mundo, como Paris, Roma e Nova York. Guias completos e dicas essenciais.</p>
+                        <a href="#" onclick="renderPage('Destinos Clássicos')" class="text-blue-600 hover:text-blue-800 font-medium">Leia mais &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Destaque 2: Roteiros Alternativos -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <a href="#" onclick="renderPage('Roteiros Alternativos')" class="block">
+                        <img src="https://placehold.co/600x400/10b981/ffffff?text=Trilha+Remota" alt="Trilha em uma montanha remota" class="w-full h-48 object-cover">
+                    </a>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2 text-emerald-600">Roteiros Alternativos</h4>
+                        <p class="text-gray-600 text-sm mb-4">Fuja do óbvio! Exploramos destinos pouco visitados, trilhas remotas e culturas autênticas que transformarão sua visão de mundo.</p>
+                        <a href="#" onclick="renderPage('Roteiros Alternativos')" class="text-blue-600 hover:text-blue-800 font-medium">Leia mais &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Destaque 3: Dicas de Viagem -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <a href="#" onclick="renderPage('Dicas de Viagem')" class="block">
+                        <img src="https://placehold.co/600x400/f59e0b/ffffff?text=Bagagem" alt="Pessoa fazendo a mala" class="w-full h-48 object-cover">
+                    </a>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2 text-yellow-600">Dicas de Viagem</h4>
+                        <p class="text-gray-600 text-sm mb-4">Tudo que você precisa saber antes de embarcar: como economizar, o que levar na mala, segurança e a melhor época para viajar.</p>
+                        <a href="#" onclick="renderPage('Dicas de Viagem')" class="text-blue-600 hover:text-blue-800 font-medium">Leia mais &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Destinos Clássicos (nome_conteudo_1) -->
+        <section id="Destinos Clássicos" class="content-section pt-8">
+            <h2 class="text-4xl font-extrabold mb-6 text-gray-900 border-b-2 border-indigo-500 pb-2">Destinos Clássicos: Onde a História Acontece</h2>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <img src="https://placehold.co/800x300/3b82f6/ffffff?text=Roma+Coliseu" alt="Coliseu em Roma" class="w-full h-auto rounded-lg mb-4">
+                <p class="text-gray-700 leading-relaxed">
+                    Viajar para destinos clássicos é mergulhar nas raízes da civilização. Lugares como Roma, com seu Coliseu e Fórum Romano, ou Atenas, berço da democracia, oferecem uma experiência que transcende o turismo. Nossos guias exploram não apenas os pontos turísticos obrigatórios, mas também as melhores maneiras de vivenciar a cultura local, a gastronomia tradicional e os segredos escondidos dessas cidades milenares.
+                </p>
+                <ul class="list-disc list-inside mt-4 text-gray-700">
+                    <li><strong>Roma, Itália:</strong> Roteiro de 5 dias pelos principais pontos históricos.</li>
+                    <li><strong>Paris, França:</strong> Dicas de hotéis charmosos e bistrôs imperdíveis.</li>
+                    <li><strong>Nova York, EUA:</strong> Como aproveitar a cidade em qualquer estação do ano.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 3: Roteiros Alternativos (nome_conteudo_2) -->
+        <section id="Roteiros Alternativos" class="content-section pt-8">
+            <h2 class="text-4xl font-extrabold mb-6 text-gray-900 border-b-2 border-indigo-500 pb-2">Roteiros Alternativos: O Inesperado Espera por Você</h2>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <img src="https://placehold.co/800x300/10b981/ffffff?text=Patagonia+Chile" alt="Paisagem da Patagônia chilena" class="w-full h-auto rounded-lg mb-4">
+                <p class="text-gray-700 leading-relaxed">
+                    Para o viajante que busca algo diferente, os roteiros alternativos são a porta de entrada para o desconhecido. De vilarejos isolados na Patagônia a mercados de rua no Vietnã, estas viagens exigem planejamento, mas a recompensa cultural é imensurável. Aqui você encontra sugestões de como montar sua mochila, lidar com barreiras linguísticas e garantir que sua viagem seja ética e sustentável.
+                </p>
+                <ul class="list-disc list-inside mt-4 text-gray-700">
+                    <li><strong>Islândia no Inverno:</strong> Guia completo para ver a Aurora Boreal.</li>
+                    <li><strong>Caminhos do Butão</strong> Uma jornada de espiritualidade e paisagens únicas.</li>
+                    <li><strong>Transiberiana:</strong> Dicas para a maior viagem de trem do mundo.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 4: Dicas de Viagem (nome_conteudo_3) -->
+        <section id="Dicas de Viagem" class="content-section pt-8">
+            <h2 class="text-4xl font-extrabold mb-6 text-gray-900 border-b-2 border-indigo-500 pb-2">Dicas de Viagem: Planeje sua Jornada com Inteligência</h2>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <img src="https://placehold.co/800x300/f59e0b/ffffff?text=Economia+e+Moeda" alt="Moedas de diversos países" class="w-full h-auto rounded-lg mb-4">
+                <p class="text-gray-700 leading-relaxed">
+                    A diferença entre uma viagem estressante e uma inesquecível está no planejamento. Nossas dicas abrangem desde a escolha do seguro-viagem ideal e o câmbio de moedas, até a otimização de milhas aéreas. Aprenda a empacotar de forma minimalista e descubra aplicativos que são verdadeiros salvadores de vidas em terras estrangeiras.
+                </p>
+                <ul class="list-disc list-inside mt-4 text-gray-700">
+                    <li><strong>Orçamento:</strong> Planilha de custos e truques para economizar no dia a dia.</li>
+                    <li><strong>Saude e Segurança:</strong> O que fazer em caso de emergência médica.</li>
+                    <li><strong>Transporte</strong> Como alugar carro e usar transporte público internacional.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 5: Contatos -->
+        <section id="Contatos" class="content-section pt-8">
+            <h2 class="text-4xl font-extrabold mb-6 text-gray-900 border-b-2 border-indigo-500 pb-2">Entre em Contato</h2>
+            <div class="bg-white p-6 rounded-xl shadow-md max-w-lg mx-auto">
+                <p class="text-gray-700 mb-6">Tem uma sugestão de pauta, uma dúvida ou quer ser um colaborador do Aventure-se? Preencha o formulário abaixo ou nos envie um e-mail!</p>
+                
+                <form onsubmit="event.preventDefault(); showMessage()">
+                    <div class="mb-4">
+                        <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+                        <input type="text" id="nome" name="nome" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" id="email" name="email" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-1">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-indigo-700 transition duration-200 shadow-md">
+                        Enviar Mensagem
+                    </button>
+                    <div id="contact-message" class="mt-4 hidden p-3 bg-green-100 text-green-700 rounded-lg text-center font-medium">
+                        Mensagem enviada com sucesso! Em breve entraremos em contato.
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Modal de Mensagem (substitui alert()) -->
+        <div id="modal-container" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full transform transition-all scale-100 duration-300">
+                <h3 class="text-xl font-bold mb-4 text-indigo-600">Atenção</h3>
+                <p id="modal-text" class="text-gray-700 mb-6">Sua ação foi processada!</p>
+                <button onclick="closeModal()" class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition duration-150">
+                    Entendi
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER: Rodapé Fixo -->
+    <footer class="bg-gray-900 text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="text-sm">&copy; 2024 Explorador Global. Todos os direitos reservados. Projeto AOP2 - [NOME DOS ALUNOS AQUI]</p>
+            <p class="text-xs mt-1 text-gray-400">Desenvolvido com HTML, Tailwind CSS e JavaScript.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para mostrar a página correta e atualizar o estado de navegação
+        function renderPage(pageName) {
+            // 1. Esconde todas as seções de conteúdo
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // 2. Mostra a seção solicitada
+            const targetSection = document.getElementById(pageName);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // 3. Atualiza os links de navegação para destacar a página ativa
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.getElementById(`nav-${pageName}`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // 4. Fechar o menu mobile, se estiver aberto
+            const nav = document.getElementById('main-nav');
+            if (!nav.classList.contains('hidden')) {
+                nav.classList.add('hidden');
+            }
+
+            // 5. Atualiza o URL (opcional, mas bom para histórico/compartilhamento)
+            history.pushState(null, '', `#${pageName.toLowerCase().replace(/\s/g, '-')}`);
+        }
+
+        // Função de Mensagem de Contato
+        function showMessage() {
+            // Simula o processamento do formulário de contato
+            const messageBox = document.getElementById('contact-message');
+            messageBox.classList.remove('hidden');
+            
+            // Limpa o formulário após a submissão simulada
+            document.getElementById('nome').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('mensagem').value = '';
+            
+            // Opcional: faz a mensagem desaparecer após 5 segundos
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Funções para Modal (Substituto do alert())
+        function showModal(text) {
+            document.getElementById('modal-text').innerText = text;
+            document.getElementById('modal-container').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-container').classList.add('hidden');
+        }
+
+        // Lógica para o Menu Hamburguer (Mobile)
+        document.getElementById('menu-button').addEventListener('click', () => {
+            document.getElementById('main-nav').classList.toggle('hidden');
+        });
+
+        // Lógica para carregar a página correta se houver hash no URL ao carregar
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                const page = hash.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                renderPage(page);
+            } else {
+                 renderPage('Home');
+            }
+        });
+
+    </script>
+</body>
+</html>
